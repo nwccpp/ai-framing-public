@@ -94,7 +94,7 @@ with open(output_file, 'w', newline='', encoding='utf-8') as csvfile:
             try:
                 logging.info(f'Text was missing, attempting Selenium for URL {link}')
                 print(f'Text was missing, attempting Selenium for URL {link}')
-                driver = webdriver.Chrome(service=Service(ChromeDriverManager(version='98.0.4758.102').install()), options=options) # see which one works for you
+                driver = webdriver.Chrome(service=Service(ChromeDriverManager(driver_version='98.0.4758.102').install()), options=options) # see which one works for you
                 # driver = webdriver.Chrome(options=options) # This worked for me
                 driver.get(link)
                 sleep(randint(3, 7))
