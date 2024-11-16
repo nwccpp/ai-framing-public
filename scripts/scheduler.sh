@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH -A p32531
 #SBATCH -p long
-#SBATCH -N 1
+#SBATCH -N 27
 #SBATCH -t 168:00:00
 #SBATCH --mem=5G
 #SBATCH --ntasks-per-node=1
@@ -17,9 +17,6 @@ module load python-miniconda3
 source activate my-virtenv-py38 
 
 # Define an array of input files. Assuming these are now the appropriate CSV files with URLs.
-# input_files=("sample_30_1.csv"
-#              "sample_30_2.csv")
-
 input_files=("ai_links_slimmed_2021-11.csv"
             "ai_links_slimmed_2021-12.csv"
             "ai_links_slimmed_2022-01.csv"
@@ -52,4 +49,4 @@ input_files=("ai_links_slimmed_2021-11.csv"
 current_file="${input_files[$SLURM_ARRAY_TASK_ID - 1]}"
 
 # Run the Python script on the current input file. Ensure this path is correct for your environment.
-~/.conda/envs/my-virtenv-py38/bin/python /projects/p32531/ai-framing/scripts/scraper.py "$current_file"
+~/.conda/envs/my-virtenv-py38/bin/python /projects/p32531/ai-framing/scripts/scraper-selenium.py "$current_file"

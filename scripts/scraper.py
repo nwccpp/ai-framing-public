@@ -13,7 +13,7 @@ import logging
 from datetime import datetime
 
 input_file = sys.argv[1]
-output_base = '/projects/p32531/ai-framing/newswhip_data/2021-2023_by_month_output'
+output_base = '/projects/p32531/ai-framing/newswhip_data/scraped'
 
 logging.basicConfig(
     filename = os.path.join(output_base, f'{input_file.replace(".csv", "")}_script.log'), 
@@ -26,7 +26,7 @@ logging.info(f'Starting script for input file: {input_file}')
 
 # Load the CSV file
 logging.info(f'Loading CSV file: {input_file}')
-dfmain = pd.read_csv(os.path.join('/projects/p32531/ai-framing/newswhip_data/2021-2023_by_month', input_file))
+dfmain = pd.read_csv(os.path.join('/projects/p32531/ai-framing/newswhip_data/', input_file))
 logging.info(f'CSV file {input_file} loaded successfully.')
 dfmain.info()
 
@@ -34,7 +34,7 @@ list_of_urls = dfmain['link'].tolist()
 outofnum = len(list_of_urls)
 mycounter = 0
 
-output_file = os.path.join(output_base, f'{input_file.replace(".csv", "")}_OUTPUT.csv')
+output_file = os.path.join(output_base, f'{input_file.replace(".csv", "")}_scraped.csv')
 
 with open(output_file, 'w', newline='', encoding='utf-8') as csvfile:
     fieldnames = ['url', 'author', 'text', 'title']
