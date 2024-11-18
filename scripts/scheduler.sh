@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --account=p32531
 #SBATCH --partition=long
-#SBATCH --nodes=1
+#SBATCH --nodes=27
 #SBATCH --ntasks-per-node=1
 #SBATCH --mem=0
 #SBATCH --time=168:00:00
