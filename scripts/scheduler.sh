@@ -1,14 +1,14 @@
 #!/bin/bash
-#SBATCH -A p32531
-#SBATCH -p long
-#SBATCH -N 27
-#SBATCH -t 168:00:00
-#SBATCH --mem=5G
+#SBATCH --account=p32531
+#SBATCH --partition=long
+#SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
+#SBATCH --mem=0
+#SBATCH --time=168:00:00
+#SBATCH --array=1-27
 #SBATCH --mail-user=mandicai2028@u.northwestern.edu
 #SBATCH --mail-type=ALL
 #SBATCH --output=ai_framing_log_%A_%a.log
-#SBATCH --array=1-27
 
 # unload any modules that carried over from your command line session
 module purge all
