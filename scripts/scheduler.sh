@@ -1,9 +1,9 @@
 #!/bin/bash
 #SBATCH --account=p32531
 #SBATCH --partition=long
-#SBATCH --nodes=1
+#SBATCH --nodes=27
 #SBATCH --ntasks-per-node=1
-#SBATCH --mem=0
+#SBATCH --mem=20G
 #SBATCH --time=168:00:00
 #SBATCH --array=1-27
 #SBATCH --mail-user=mandicai2028@u.northwestern.edu
