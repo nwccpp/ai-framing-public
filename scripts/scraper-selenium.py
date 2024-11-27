@@ -1,4 +1,5 @@
 from selenium import webdriver # used to control web browser and interact with the elements of the page
+# install selenium manager, supposed to make sure chrome binary is installed
 from selenium.webdriver.chrome.service import Service # initiate webdriver instances
 from selenium.webdriver.chrome.options import Options
 from webdriver_manager.chrome import ChromeDriverManager
@@ -27,12 +28,10 @@ elif version == 'production':
 
 output_base = data_base + 'scraped'
 
-print(data_base, output_base)
-
 logging.basicConfig(
-    filename=os.path.join(output_base, f'{input_file.replace(".csv", "")}_script.log'),
-    level=logging.INFO,
-    format='%(asctime)s - %(levelname)s - %(message)s'
+    filename = os.path.join(output_base, f'{input_file.replace(".csv", "")}_script.log'),
+    level = logging.DEBUG, # logging.INFO # logging.DEBUG
+    format = '%(asctime)s - %(levelname)s - %(message)s'
 )
 
 start_time = time.time()
@@ -53,16 +52,27 @@ mycounter = 0
 
 output_file = os.path.join(output_base, f'{input_file.replace(".csv", "")}_scraped.csv')
 
-# chrome_options = Options()  ##### MANDI THIS DID NOT WORK FOR MY MAC BUT WORKS FOR PC SO SEE IF IT WORKS FOR YOU
-# chrome_options.add_argument("--headless")
+chrome_options = Options()
+chrome_options.add_argument('--headless')
+chrome_options.add_argument('--no-first-run')
+chrome_options.add_argument('--no-sandbox')
+chrome_options.add_argument('--disable-dev-shm-usage')
+chrome_options.add_argument('--disable-metrics')
+chrome_options.add_argument('--disable-translate')
+chrome_options.add_argument('--bwsi')
 
-# changing the user agent can prevent us from getting blocked
-user_agent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.50 Safari/537.36'
-options = webdriver.ChromeOptions() # customize behavior of web browser
-# specify headless mode
-options.add_argument('headless') # run script in the background
-# specify the desired user agent
-options.add_argument(f'user-agent={user_agent}')
+# # changing the user agent can prevent us from getting blocked
+# user_agent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.50 Safari/537.36'
+# options = webdriver.ChromeOptions() # customize behavior of web browser
+# # specify headless mode
+# options.add_argument('headless') # run script in the background
+# # specify the desired user agent
+# options.add_argument(f'user-agent={user_agent}')
+
+# install driver
+# need to create a new driver with each link open, and then kill it?
+# driver = webdriver.Chrome(service = Service(ChromeDriverManager(driver_version = '98.0.4758.102').install()), options = options) # see which one works for you
+driver = webdriver.Chrome(options = chrome_options) # This worked for me
 
 with open(output_file, 'w', newline='', encoding='utf-8') as csvfile:
     fieldnames = ['url', 'text', 'title']
@@ -94,15 +104,11 @@ with open(output_file, 'w', newline='', encoding='utf-8') as csvfile:
             try:
                 logging.info(f'Text was missing, attempting Selenium for URL {link}')
                 print(f'Text was missing, attempting Selenium for URL {link}')
-                # install driver
-                # need to create a new driver with each link open, and then kill it?
-                driver = webdriver.Chrome(service=Service(ChromeDriverManager(driver_version='98.0.4758.102').install()), options=options) # see which one works for you
-                # driver = webdriver.Chrome(options=options) # This worked for me
+                
                 driver.get(link)
                 sleep(randint(3, 7))
                 response = driver.page_source
                 soup = BeautifulSoup(response, "html.parser")
-                driver.quit()
 
                 posts = soup.select_one("#main_news")
                 if posts is None:
@@ -141,3 +147,5 @@ end_time = time.time()
 total_time = end_time - start_time
 logging.info(f'Total time taken: {total_time} seconds')
 print(f'Total time taken: {total_time} seconds')
+
+driver.quit()

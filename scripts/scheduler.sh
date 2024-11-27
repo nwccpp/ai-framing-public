@@ -2,10 +2,10 @@
 #SBATCH --account=p32531
 #SBATCH --partition=long
 #SBATCH --nodes=1
-#SBATCH --ntasks-per-node=1
+#SBATCH --ntasks-per-node=1 # core
 #SBATCH --mem=20G
-#SBATCH --time=168:00:00
-#SBATCH --array=1-2
+#SBATCH --time=96:00:00
+#SBATCH --array=1
 #SBATCH --mail-user=mandicai2028@u.northwestern.edu
 #SBATCH --mail-type=ALL
 #SBATCH --output=ai_framing_log_%A_%a.log
