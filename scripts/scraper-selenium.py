@@ -52,27 +52,18 @@ mycounter = 0
 
 output_file = os.path.join(output_base, f'{input_file.replace(".csv", "")}_scraped.csv')
 
-chrome_options = Options()
-chrome_options.add_argument('--headless')
-chrome_options.add_argument('--no-first-run')
-chrome_options.add_argument('--no-sandbox')
-chrome_options.add_argument('--disable-dev-shm-usage')
-chrome_options.add_argument('--disable-metrics')
-chrome_options.add_argument('--disable-translate')
-chrome_options.add_argument('--bwsi')
-
-# # changing the user agent can prevent us from getting blocked
-# user_agent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.50 Safari/537.36'
-# options = webdriver.ChromeOptions() # customize behavior of web browser
-# # specify headless mode
-# options.add_argument('headless') # run script in the background
-# # specify the desired user agent
-# options.add_argument(f'user-agent={user_agent}')
+# changing the user agent can prevent us from getting blocked
+user_agent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.50 Safari/537.36'
+options = webdriver.ChromeOptions() # customize behavior of web browser
+# specify headless mode
+options.add_argument('headless') # run script in the background
+# specify the desired user agent
+options.add_argument(f'user-agent={user_agent}')
 
 # install driver
 # need to create a new driver with each link open, and then kill it?
-# driver = webdriver.Chrome(service = Service(ChromeDriverManager(driver_version = '98.0.4758.102').install()), options = options) # see which one works for you
-driver = webdriver.Chrome(options = chrome_options) # This worked for me
+driver = webdriver.Chrome(service = Service(ChromeDriverManager(driver_version = '98.0.4758.102').install()), options = options) # see which one works for you
+# driver = webdriver.Chrome(options = options) # This worked for me
 
 with open(output_file, 'w', newline='', encoding='utf-8') as csvfile:
     fieldnames = ['url', 'text', 'title']
