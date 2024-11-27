@@ -9,7 +9,6 @@
 #SBATCH --mail-user=mandicai2028@u.northwestern.edu
 #SBATCH --mail-type=ALL
 #SBATCH --output=ai_framing_log_%A_%a.log
-#SBATCH --constraint=rhel8
 
 # unload any modules that carried over from your command line session
 module purge all
