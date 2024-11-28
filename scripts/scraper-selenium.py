@@ -70,7 +70,7 @@ output_file = os.path.join(output_base, f'{input_file.replace(".csv", "")}_scrap
 # options.add_argument(f'user-agent={user_agent}')
 
 options = Options()
-options.add_argument('--headless')
+# options.add_argument('--headless')
 
 # install driver
 # need to create a new driver with each link open, and then kill it?
