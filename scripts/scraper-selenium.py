@@ -3,6 +3,8 @@ from selenium import webdriver # used to control web browser and interact with t
 from selenium.webdriver.chrome.service import Service # initiate webdriver instances
 from selenium.webdriver.chrome.options import Options
 from webdriver_manager.chrome import ChromeDriverManager
+from selenium.webdriver.common.by import By
+from selenium.webdriver.firefox.options import Options
 import csv
 import logging
 from newspaper import Article
@@ -11,10 +13,17 @@ from time import sleep, time
 from random import randint
 import os
 import sys
+import subprocess
 import pandas as pd
 import time
 from dotenv import load_dotenv
 import os
+
+# get the process id of python
+pid = os.getpid()
+# see how much memory is being used (in kilobytes)
+result = subprocess.run(['ps', '-p', str(pid), '-o', 'pid,comm,rss'])
+print('subprocess 1: ', result.stdout)
 
 load_dotenv() # load environmental variables
 version = os.getenv('VERSION', 'production')
@@ -62,13 +71,18 @@ options.add_argument(f'user-agent={user_agent}')
 
 # install driver
 # need to create a new driver with each link open, and then kill it?
-driver = webdriver.Chrome(service = Service(ChromeDriverManager(driver_version = '98.0.4758.102').install()), options = options) # see which one works for you
+driver = webdriver.Firefox(options = options)
+# driver = webdriver.Chrome(service = Service(ChromeDriverManager(driver_version = '98.0.4758.102').install()), options = options) # see which one works for you
 # driver = webdriver.Chrome(options = options) # This worked for me
 
 with open(output_file, 'w', newline='', encoding='utf-8') as csvfile:
     fieldnames = ['url', 'text', 'title']
     writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
     writer.writeheader()
+
+    # see how much memory is being used (in kilobytes)
+    result = subprocess.run(['ps', '-p', str(pid), '-o', 'pid,comm,rss'])
+    print('subprocess 2: ', result.stdout)
 
     for link in list_of_urls:
         mycounter += 1
