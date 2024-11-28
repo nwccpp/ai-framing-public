@@ -118,7 +118,7 @@ with open(output_file, 'w', newline='', encoding='utf-8') as csvfile:
                 sleep(randint(3, 7))
                 response = driver.page_source
                 soup = BeautifulSoup(response, "html.parser")
-                driver.quit()
+                driver.close()
 
                 posts = soup.select_one("#main_news")
                 if posts is None:
