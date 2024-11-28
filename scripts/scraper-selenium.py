@@ -61,13 +61,16 @@ mycounter = 0
 
 output_file = os.path.join(output_base, f'{input_file.replace(".csv", "")}_scraped.csv')
 
-# changing the user agent can prevent us from getting blocked
-user_agent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.50 Safari/537.36'
-options = webdriver.ChromeOptions() # customize behavior of web browser
-# specify headless mode
-options.add_argument('headless') # run script in the background
-# specify the desired user agent
-options.add_argument(f'user-agent={user_agent}')
+# # changing the user agent can prevent us from getting blocked
+# user_agent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.50 Safari/537.36'
+# options = webdriver.ChromeOptions() # customize behavior of web browser
+# # specify headless mode
+# options.add_argument('headless') # run script in the background
+# # specify the desired user agent
+# options.add_argument(f'user-agent={user_agent}')
+
+options = Options()
+options.add_argument('--headless')
 
 # install driver
 # need to create a new driver with each link open, and then kill it?
