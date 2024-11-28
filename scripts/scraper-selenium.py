@@ -1,10 +1,10 @@
 from selenium import webdriver # used to control web browser and interact with the elements of the page
 # install selenium manager, supposed to make sure chrome binary is installed
 from selenium.webdriver.chrome.service import Service # initiate webdriver instances
-# from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.options import Options
 from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.common.by import By
-from selenium.webdriver.firefox.options import Options
+# from selenium.webdriver.firefox.options import Options
 import csv
 import logging
 from newspaper import Article
