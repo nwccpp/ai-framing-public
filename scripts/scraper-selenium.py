@@ -1,10 +1,10 @@
 from selenium import webdriver # used to control web browser and interact with the elements of the page
 # install selenium manager, supposed to make sure chrome binary is installed
 from selenium.webdriver.chrome.service import Service # initiate webdriver instances
-from selenium.webdriver.chrome.options import Options
+# from selenium.webdriver.chrome.options import Options
 from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.common.by import By
-# from selenium.webdriver.firefox.options import Options
+from selenium.webdriver.firefox.options import Options
 import csv
 import logging
 from newspaper import Article
@@ -30,19 +30,9 @@ import logging
 logging.basicConfig(level=logging.DEBUG)
 ################################################################
 
-## include these chrome options
-chrome_options = Options()
-chrome_options.add_argument("--headless")
-chrome_options.add_argument("--no-first-run")
-chrome_options.add_argument("--no-sandbox")
-chrome_options.add_argument("--disable-dev-shm-usage")
-chrome_options.add_argument("--disable-metrics")
-chrome_options.add_argument("--disable-translate")
-chrome_options.add_argument("--bwsi")
-
-driver = webdriver.Chrome(options = chrome_options)
-
-################################################################
+options = Options()
+options.add_argument("--headless")
+driver = webdriver.Firefox(options=options)
 
 ## use Selenium to do something simple
 driver.get("https://www.google.com")
