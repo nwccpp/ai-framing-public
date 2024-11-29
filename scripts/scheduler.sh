@@ -5,7 +5,7 @@
 #SBATCH --ntasks-per-node=1 # core
 #SBATCH --mem=20G
 #SBATCH --time=96:00:00
-#SBATCH --array=2-10
+#SBATCH --array=11-27
 #SBATCH --mail-user=mandicai2028@u.northwestern.edu
 #SBATCH --mail-type=ALL
 #SBATCH --output=ai_framing_log_%A_%a.log
