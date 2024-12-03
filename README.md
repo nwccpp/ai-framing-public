@@ -1,5 +1,8 @@
 # ai-framing
 
+To run the jobs on the Quest's new RedHat pilot cluster, add this to `scheduler.sh`:
+`#SBATCH --constraint=rhel8`
+
 Selenium errors:
 - `Text file busy: '/home/mlc7336/.wdm/drivers/chromedriver/linux64/98.0.4758.102/chromedriver'` - previous session did not close cleanly?
 - `Message: invalid session id` - need to remove `driver.close()`, it is closing the tab which doesn't allow more links to open
