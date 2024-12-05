@@ -1,3 +1,5 @@
 .DS_Store
 .env
 newswhip_data/scraped/*
+newswhip_data/filtered/*
+newswhip_data/full_links/*
