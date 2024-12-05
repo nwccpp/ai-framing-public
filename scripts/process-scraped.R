@@ -9,7 +9,7 @@ path_links = '../newswhip_data/'
 links = list.files(path = path_links,
                    pattern = '*.csv', full.names = TRUE) |>
   lapply(read.csv) |>
-  bind_rows
+  bind_rows()
 
 #### load links (full engagement data)
 
@@ -17,7 +17,7 @@ path_full_links = '../newswhip_data/full_links/'
 full_links = list.files(path = path_full_links,
                         pattern = '*.csv', full.names = TRUE) |>
   lapply(read.csv) |>
-  bind_rows |>
+  bind_rows() |>
   select(master_index, uuid, link, publication_timestamp, date_time, date, dateMONTH, source.publisher, source.domain, source.link,
          source.country, fb_data.total_engagement_count, tw_data.tw_count, li_data.li_count, pi_data.pi_count, engagement)
 
@@ -31,7 +31,7 @@ path_scraped = c('../newswhip_data/scraped/')
 AI = list.files(path = path_scraped,
                 pattern = "*.csv", full.names = TRUE) |>
   lapply(read.csv) |>                             
-  bind_rows  
+  bind_rows()  
 
 AI_dropna = AI |>
   distinct(url, .keep_all = TRUE) |> 
