@@ -35,7 +35,7 @@ full_links = list.files(path = path_full_links,
 #### count links
 
 ```{r}
-nrow(links)
+paste('Total number of links post-filter:', nrow(links))
 ```
 
 #### filter by keywords
@@ -110,4 +110,34 @@ AI_filter = AI_filter |>
 
 ```{r}
 write.csv(AI_filter, '../newswhip_data/filtered/ai_links_filtered.csv')
+```
+
+Once you have the filtered links joined with the engagement and MBFC data ... (had to run the above code on Quest because there were too many links) load the file back in
+
+```{r}
+AI_filter = read.csv('../newswhip_data/filtered/ai_links_filtered.csv')
+AI_filter = AI_filter |> 
+  select(-X.1, -X)
+```
+
+#### summary statistics
+
+```{r}
+paste('Total number of links post-filter:', nrow(AI_filter))
+```
+
+```{r}
+AI_filter |> 
+  group_by(source.domain) |>
+  summarise(num_articles = n(), engagement_across_articles = sum(engagement))
+```
+
+```{r}
+AI_filter |> 
+  select(link, source.domain, engagement, least.biased, left, left.center, right, right.center, questionable, pro.science, satire) |> 
+  pivot_longer(cols = c('least.biased', 'left', 'left.center', 'right', 'right.center', 'questionable', 'pro.science', 'satire'), names_to = 'mbfc_rating', values_to = 'value') |> 
+  filter(value > 0) |> 
+  select(-value) |> 
+  group_by(mbfc_rating) |>
+  summarise(num_articles = n(), engagement_across_articles = sum(engagement))
 ```
