@@ -10,4 +10,4 @@
 #SBATCH --output=ai_framing_filtering.log
 
 module load R/4.4.0
-R --vanilla -e "source('process-scraped.R')"
+R --vanilla -e "source('process-scraped.R')" # vanilla makes sure user-specific R settings are ignored, and that there is no saving or restoring of workspaces - helps with segmentation fault / memory error

@@ -1,7 +1,16 @@
 # ai-framing
 
+### Quickstart
+
+To run scraping of Newswhip links on Quest: `sbatch scheduler.sh`
 To run the jobs on the Quest's new RedHat pilot cluster, add this to `scheduler.sh`:
 `#SBATCH --constraint=rhel8`
+Where the scraped data lives: `[path-to-repo]/newswhip_data/scraped/`, e.g. `/projects/p[number of your Quest allocation]/ai-framing/newswhip_data/scraped/`
+
+To run filtering and data joining of scraped Newswhip links on Quest: `sbatch filter.sh`
+Where the filtered and joined data lives: `[path-to-repo]/newswhip_data/filtered/`
+
+### Troubleshooting
 
 Selenium errors:
 - `Text file busy: '/home/mlc7336/.wdm/drivers/chromedriver/linux64/98.0.4758.102/chromedriver'` - previous session did not close cleanly?
