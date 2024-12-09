@@ -67,7 +67,7 @@ ai_kw = c('A\\.I\\.', # escape the periods
 ai_kw_pattern = paste(ai_kw, collapse = '|') # make them into a list with separator for grep
 
 AI_filter = AI_dropna %>% 
-  filter(grepl(ai_kw_pattern, substr(text, 1, 500), ignore.case = TRUE)) # run the filter on the first 500 words of each article / first couple of paragraphs
+  filter(grepl(ai_kw_pattern, substr(text, 1, 1000), ignore.case = TRUE)) # run the filter on the first 500 words of each article / first couple of paragraphs
 
 #### join filtered scraped data back with full link data 
 
