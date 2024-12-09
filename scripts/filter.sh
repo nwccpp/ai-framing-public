@@ -3,7 +3,7 @@
 #SBATCH --partition=normal
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1 # core
-#SBATCH --mem=20G
+#SBATCH --mem=40G
 #SBATCH --time=48:00:00
 #SBATCH --mail-user=mandicai2028@u.northwestern.edu
 #SBATCH --mail-type=ALL
