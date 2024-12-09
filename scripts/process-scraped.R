@@ -35,7 +35,7 @@ AI = list.files(path = path_scraped,
 
 AI_dropna = AI %>%
   distinct(url, .keep_all = TRUE) %>% 
-  filter(text != 'N/A' & !is.na(text) & text != )
+  filter(text != 'N/A' & !is.na(text) & text != '')
 
 AI_dropna$text = tolower(AI_dropna$text) # lower case
 
