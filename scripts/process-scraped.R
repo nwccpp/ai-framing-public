@@ -35,7 +35,7 @@ AI = list.files(path = path_scraped,
 
 AI_dropna = AI %>%
   distinct(url, .keep_all = TRUE) %>% 
-  filter(text != 'N/A')
+  filter(text != 'N/A' & !is.na(text) & text != )
 
 AI_dropna$text = tolower(AI_dropna$text) # lower case
 
@@ -67,7 +67,7 @@ ai_kw = c('A\\.I\\.', # escape the periods
 ai_kw_pattern = paste(ai_kw, collapse = '|') # make them into a list with separator for grep
 
 AI_filter = AI_dropna %>% 
-  filter(grepl(ai_kw_pattern, substr(text, 1, 1000), ignore.case = TRUE)) # run the filter on the first 500 words of each article / first couple of paragraphs
+  filter(grepl(ai_kw_pattern, substr(text, 1, pmin(1000, nchar(text))), ignore.case = TRUE)) # run the filter on the first 500 words of each article / first couple of paragraphs
 
 #### join filtered scraped data back with full link data 
 
