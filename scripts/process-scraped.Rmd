@@ -143,17 +143,21 @@ paste('Total number of links post-filter:', nrow(AI_filter))
 ```
 
 ```{r}
-AI_filter |> 
+engagement_domain = AI_filter |> 
   group_by(source.domain) |>
   summarise(num_articles = n(), engagement_across_articles = sum(engagement))
+
+write.csv(engagement_domain, '../newswhip_data/filtered/ai_links_filtered_engagement_domain.csv')
 ```
 
 ```{r}
-AI_filter |> 
+engagement_mbfc = AI_filter |> 
   select(link, source.domain, engagement, least.biased, left, left.center, right, right.center, questionable, pro.science, satire) |> 
   pivot_longer(cols = c('least.biased', 'left', 'left.center', 'right', 'right.center', 'questionable', 'pro.science', 'satire'), names_to = 'mbfc_rating', values_to = 'value') |> 
   filter(value > 0) |> 
   select(-value) |> 
   group_by(mbfc_rating) |>
   summarise(num_articles = n(), engagement_across_articles = sum(engagement))
+
+write.csv(engagement_mbfc, '../newswhip_data/filtered/ai_links_filtered_engagement_mbfc.csv')
 ```
