@@ -62,7 +62,23 @@ ai_kw = c('A\\.I\\.', # escape the periods
           'Intelligent Machine', 
           'Intelligent System', 
           'Language Model', 
-          'Large Language Model')
+          'Large Language Model',
+          'LLMs', 
+          'Machine Intelligence', 
+          'Machine Learning', 
+          'Machine Translation', 
+          'Natural Language API', 
+          'Natural Language Processing', 
+          'Neural Net', 
+          'Neural Network', 
+          'Predictive Policing', 
+          'Reinforcement Learning', 
+          'Self-Driving Car', 
+          'Speech Recognition', 
+          'Stable Diffusion', 
+          'Synthetic Media', 
+          'Virtual Reality', 
+          'Weapons System')
 
 ai_kw_pattern = paste(ai_kw, collapse = '|') # make them into a list with separator for grep
 
