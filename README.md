@@ -2,20 +2,20 @@
 
 ### Quickstart
 
-To run scraping of Newswhip links on Quest: `sbatch scheduler.sh`
-To run the jobs on the Quest's new RedHat pilot cluster, add this to `scheduler.sh`:
+- To run scraping of Newswhip links on Quest: `sbatch scheduler.sh`
+- To run the jobs on the Quest's new RedHat pilot cluster, add this to `scheduler.sh`:
 `#SBATCH --constraint=rhel8`
-Where the scraped data lives: `[path-to-repo]/newswhip_data/scraped/`, e.g. `/projects/p[number of your Quest allocation]/ai-framing/newswhip_data/scraped/`
+- Where the scraped data lives: `[path-to-repo]/newswhip_data/scraped/`, e.g. `/projects/p[number of your Quest allocation]/ai-framing/newswhip_data/scraped/`
 
-To run filtering and data joining of scraped Newswhip links on Quest: `sbatch filter.sh`
-Where the filtered and joined data lives: `[path-to-repo]/newswhip_data/filtered/`
+- To run filtering and data joining of scraped Newswhip links on Quest: `sbatch filter.sh`
+- Where the filtered and joined data lives: `[path-to-repo]/newswhip_data/filtered/`
 
-### Troubleshooting
+### Troubleshooting `scraper-selenium.py`
 
 Selenium errors:
 - `Text file busy: '/home/mlc7336/.wdm/drivers/chromedriver/linux64/98.0.4758.102/chromedriver'` - previous session did not close cleanly?
 - `Message: invalid session id` - need to remove `driver.close()`, it is closing the tab which doesn't allow more links to open
-- `Message: unknown error: cannot find Chrome binary`
+- `Message: unknown error: cannot find Chrome binary` – to solve this, we switched to opening up the links with Firefox using Selenium
 
 Traceback (most recent call last):
   File "/projects/p32531/ai-framing/scripts/scraper-selenium.py", line 65, in <module>

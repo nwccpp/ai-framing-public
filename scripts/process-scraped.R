@@ -5,7 +5,7 @@ library(tidyr)
 
 #### load links (slimmed for scraping)
 
-path_links = '../newswhip_data/'
+path_links = '../newswhip_data/01_fetched/slimmed/'
 links = list.files(path = path_links,
                    pattern = '*.csv', full.names = TRUE) %>%
   lapply(read.csv) %>%
@@ -13,7 +13,7 @@ links = list.files(path = path_links,
 
 #### load links (full engagement data)
 
-path_full_links = '../newswhip_data/full_links/'
+path_full_links = '../newswhip_data/01_fetched/full/'
 full_links = list.files(path = path_full_links,
                         pattern = '*.csv', full.names = TRUE) %>%
   lapply(read.csv) %>%

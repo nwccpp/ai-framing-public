@@ -46,7 +46,7 @@ input_files=("ai_links_slimmed_2021-11.csv"
             "ai_links_slimmed_2023-12.csv")
 
 # Get the current input file based on the job array index
-current_file="${input_files[$SLURM_ARRAY_TASK_ID - 1]}"
+current_file="01_fetched/${input_files[$SLURM_ARRAY_TASK_ID - 1]}"
 
 # Run the Python script on the current input file. Ensure this path is correct for your environment.
 ~/.conda/envs/my-virtenv-py38/bin/python /projects/p32531/ai-framing/scripts/scraper-selenium.py "$current_file"
